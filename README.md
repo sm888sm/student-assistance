@@ -1,10 +1,16 @@
-# SISBA — Student Financial Assistance Management System
+# SISBA — Sistem Manajemen Bantuan Biaya Pendidikan Siswa
 
 Aplikasi demonstrasi untuk membantu sekolah mengelola pengajuan bantuan biaya pendidikan: data siswa, dokumen pendukung, penilaian awal, survei rumah, dan keputusan akhir.
 
 > **Catatan:** aplikasi ini adalah MVP take-home test. Seluruh akun dan sample data bersifat sintetis. Rubric scoring di bawah adalah asumsi demonstrasi, bukan kebijakan resmi sekolah.
 
-## 1. Problem understanding
+## Demo online
+
+Link demo: https://sm888sm.pythonanywhere.com/
+
+> **Catatan demo online:** upload image tidak tersedia karena keterbatasan fitur cloud.
+
+## 1. Pemahaman masalah
 
 Proses manual melalui dokumen fisik dan Microsoft Excel berisiko menimbulkan input ganda, kesalahan pencatatan, penilaian yang tidak konsisten, dan sulitnya memantau progres setiap pengajuan.
 
@@ -35,7 +41,7 @@ SISBA menyediakan database terpusat, pemeriksaan dokumen, kalkulasi skor awal ya
 
 Arsitektur adalah modular monolith. Business logic workflow dan scoring berada pada service layer, bukan disebar di template.
 
-## 4. Assessment method and assumptions
+## 4. Metode penilaian dan asumsi
 
 Metode demo: **Rule-Based Weighted Scoring / Simple Additive Weighting (SAW)**.
 
@@ -68,7 +74,7 @@ Pendapatan per kapita dihitung sebagai pendapatan keluarga bulanan dibagi jumlah
 
 Backend memvalidasi setiap transisi status. Keputusan akhir tidak dapat disimpan sebelum survei selesai.
 
-## 6. Project structure
+## 6. Struktur project
 
 ```text
 config/                 Django project configuration
@@ -84,28 +90,28 @@ fixtures/               Small synthetic household dataset
 core/tests/             Automated tests
 ```
 
-## 7. Run locally (SQLite)
+## 7. Menjalankan secara lokal (SQLite)
 
-Requires Python 3.12 or newer.
+Membutuhkan Python 3.12 atau lebih baru.
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate       # Windows: .venv\\Scripts\\activate
+source .venv/bin/activate       # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py seed_demo_data
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000/.
+Buka http://127.0.0.1:8000/.
 
-To create sample data with a different scale:
+Untuk membuat sample data dengan skala berbeda:
 
 ```bash
 python manage.py seed_demo_data --students 1200 --applications 200
 ```
 
-The command uses `fixtures/sample_households.csv` as the first eight sample records and generates the remaining records synthetically. It is intended for a clean demo database. It avoids duplicate NIS and one application per student/year, but it does not rebuild or reset existing data.
+Command ini menggunakan `fixtures/sample_households.csv` sebagai delapan sample record pertama dan menghasilkan record sisanya secara sintetis. Command ini ditujukan untuk database demo yang bersih. Command ini menghindari NIS duplikat dan satu pengajuan per siswa/tahun, tetapi tidak membangun ulang atau me-reset data yang sudah ada.
 
 ## 8. Demo credentials
 
@@ -117,44 +123,45 @@ The command uses `fixtures/sample_households.csv` as the first eight sample reco
 | Surveyor | `surveyor` | `surveyor-demo-123` |
 | Decision Maker | `decisionmaker` | `decision-demo-123` |
 
-Change these credentials before any shared/public use. Accounts are created by `seed_demo_data`.
+Ubah credentials ini sebelum digunakan secara bersama/public. Akun dibuat oleh `seed_demo_data`.
 
-## 9. Run with PostgreSQL (Docker Compose)
+## 9. Menjalankan dengan PostgreSQL (Docker Compose)
 
 ```bash
 docker compose up --build
 ```
 
-Then, in another terminal:
+Kemudian, di terminal lain:
 
 ```bash
 docker compose exec web python manage.py seed_demo_data
 ```
 
-Open http://127.0.0.1:8000/.
+Buka http://127.0.0.1:8000/.
 
-## 10. Run tests
+## 10. Menjalankan tests
 
 ```bash
 python manage.py test
 ```
 
-The tests cover scoring ranges, invalid household data, workflow transition guards, and the SKTM verification prerequisite.
+Tests mencakup rentang scoring, data household yang invalid, workflow transition guards, dan prasyarat verifikasi SKTM.
 
 ## 11. Limitations
 
-- No integration with government/third-party document verification.
-- No student self-service portal; operator enters applications as specified in the case study.
-- Scoring categories and weights are illustrative and require school policy approval.
-- No notification integration (email/WhatsApp).
-- Local media storage and Django development server are for demonstration only.
-- Additional production controls are needed: private object storage, malware scanning, secure secret management, HTTPS, backups, retention policy, monitoring, and formal privacy/security review.
+- Tidak ada integrasi dengan verifikasi dokumen pemerintah/pihak ketiga.
+- Tidak ada student self-service portal; operator memasukkan pengajuan sesuai yang ditentukan dalam case study.
+- Kategori dan bobot scoring bersifat ilustratif dan memerlukan persetujuan kebijakan sekolah.
+- Tidak ada integrasi notifikasi (email/WhatsApp).
+- Local media storage dan Django development server hanya untuk demonstrasi.
+- Diperlukan kontrol produksi tambahan: private object storage, malware scanning, secure secret management, HTTPS, backups, retention policy, monitoring, dan formal privacy/security review.
+- Pada demo online, upload image tidak tersedia karena keterbatasan fitur cloud.
 
-## 12. Potential improvements
+## 12. Potensi perbaikan
 
-- Configurable assessment criteria and effective-dated scoring versions.
+- Configurable assessment criteria dan effective-dated scoring versions.
 - Student/parent submission portal.
-- Approval quota and budget allocation module.
-- Notifications and survey scheduling.
-- More detailed audit history and immutable decision snapshots.
-- Production deployment with private document storage and operational monitoring.
+- Modul approval quota dan budget allocation.
+- Notifikasi dan survey scheduling.
+- Audit history yang lebih detail dan immutable decision snapshots.
+- Production deployment dengan private document storage dan operational monitoring.
