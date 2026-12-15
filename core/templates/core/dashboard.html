@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">OVERVIEW</span><h1>Dashboard</h1><p class="muted">Ringkasan proses bantuan biaya pendidikan.</p></div>{% if can_operate %}<a class="btn btn-primary" href="{% url 'application_create' %}">＋ Buat pengajuan</a>{% endif %}</div>
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-icon blue">♙</div><span>Siswa aktif</span><strong>{{ total_students }}</strong><small>Data siswa terdaftar</small></div>
+  <div class="stat-card"><div class="stat-icon violet">▤</div><span>Total pengajuan</span><strong>{{ total_applications }}</strong><small>Semua tahun ajaran</small></div>
+  <div class="stat-card"><div class="stat-icon amber">◷</div><span>Menunggu verifikasi</span><strong>{{ pending_verification }}</strong><small>Perlu pemeriksaan operator</small></div>
+  <div class="stat-card"><div class="stat-icon green">⌂</div><span>Menunggu survei</span><strong>{{ pending_survey }}</strong><small>Survei belum selesai</small></div>
+</div>
+<div class="two-column">
+  <section class="panel"><div class="panel-heading"><div><h2>Status pengajuan</h2><p class="muted">Distribusi berdasarkan tahapan proses.</p></div><a href="{% url 'application_list' %}" class="text-link">Lihat semua →</a></div>
+    <div class="status-list">
+      {% for label,count in status_rows %}
+      <div class="status-row"><span>{{ label }}</span><strong>{{ count }}</strong></div>
+      {% empty %}<div class="empty-state">Belum ada pengajuan.</div>{% endfor %}
+    </div>
+  </section>
+  <section class="panel"><div class="panel-heading"><div><h2>Keputusan akhir</h2><p class="muted">Rekap keputusan sekolah.</p></div></div>
+    <div class="decision-summary"><div><span class="dot dot-green"></span><div><small>Disetujui</small><strong>{{ approved }}</strong></div></div><div><span class="dot dot-red"></span><div><small>Ditolak</small><strong>{{ rejected }}</strong></div></div></div>
+    <div class="note-box">Skor otomatis merupakan alat bantu prioritas. Keputusan akhir tetap dibuat oleh pihak sekolah setelah survei rumah.</div>
+  </section>
+</div>
+<section class="panel table-panel"><div class="panel-heading"><div><h2>Pengajuan terbaru</h2><p class="muted">Aktivitas pengajuan yang baru masuk.</p></div><a href="{% url 'application_list' %}" class="text-link">Lihat semua →</a></div>
+  <div class="table-wrap"><table><thead><tr><th>Siswa</th><th>Tahun ajaran</th><th>Tanggal dibuat</th><th>Status</th><th></th></tr></thead><tbody>
+  {% for app in recent_applications %}<tr><td><strong>{{ app.student.full_name }}</strong><small class="cell-sub">NIS {{ app.student.nis }}</small></td><td>{{ app.academic_year }}</td><td>{{ app.created_at|date:"d M Y" }}</td><td><span class="status-pill status-{{ app.status }}">{{ app.get_status_display }}</span></td><td><a class="text-link" href="{% url 'application_detail' app.pk %}">Detail →</a></td></tr>
+  {% empty %}<tr><td colspan="5" class="empty-state">Belum ada pengajuan.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

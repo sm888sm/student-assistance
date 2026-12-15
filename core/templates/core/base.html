@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bantuan Pendidikan{% endblock %} · SISBA</title>
+  <link rel="stylesheet" href="{% static 'core/app.css' %}">
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">S</span><span><strong>SISBA</strong><small>Student Assistance</small></span></a>
+    <div class="nav-label">MENU UTAMA</div>
+    <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><span>▦</span> Dashboard</a>
+    {% if can_operate %}<a class="nav-link {% if 'student' in request.path %}active{% endif %}" href="{% url 'student_list' %}"><span>♙</span> Data siswa</a>{% endif %}
+    {% if can_view_applications %}<a class="nav-link {% if 'applications' in request.path %}active{% endif %}" href="{% url 'application_list' %}"><span>▤</span> Pengajuan bantuan</a>{% endif %}
+    {% if can_report %}<a class="nav-link" href="{% url 'report_export' %}"><span>⇩</span> Export laporan</a>{% endif %}
+    <div class="sidebar-bottom">
+      <div class="user-chip"><div class="avatar">{{ user.username|slice:":1"|upper }}</div><div><strong>{{ user.get_full_name|default:user.username }}</strong><small>{% if user.is_superuser %}Administrator{% else %}{% for group in user.groups.all %}{{ group.name }}{% if not forloop.last %}, {% endif %}{% empty %}Staff{% endfor %}{% endif %}</small></div></div>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-link logout" type="submit"><span>↪</span> Keluar</button></form>
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><div><span class="eyebrow">SISTEM ADMINISTRASI SEKOLAH</span><div class="topbar-title">Program Bantuan Biaya Pendidikan</div></div><span class="topbar-date">{% now "d M Y" %}</span></header>
+    <div class="content-wrap">
+      {% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>{% endfor %}
+      {% block content %}{% endblock %}
+      <footer class="footer">SISBA · Demo application · Data sintetis</footer>
+    </div>
+  </main>
+</div>
+{% else %}
+  {% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>{% endfor %}
+  {% block public_content %}{% endblock %}
+{% endif %}
+</body>
+</html>

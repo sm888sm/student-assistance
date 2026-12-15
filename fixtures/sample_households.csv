@@ -1,0 +1,9 @@
+nis,full_name,class_name,grade,monthly_income,household_members,dependents,income_source,housing_condition
+DEMO00001,Anisa Putri,8A,8,1200000,4,3,unstable,poor
+DEMO00002,Bima Pratama,9B,9,1800000,5,3,irregular,basic
+DEMO00003,Citra Lestari,7A,7,2400000,4,2,contract,adequate
+DEMO00004,Daffa Saputra,10 IPA 1,10,3000000,5,2,permanent,good
+DEMO00005,Intan Wulandari,11 IPS 1,11,1500000,3,2,unstable,poor
+DEMO00006,Galih Permana,12 IPA 1,12,4200000,6,4,contract,basic
+DEMO00007,Nadia Utami,8B,8,900000,4,3,irregular,poor
+DEMO00008,Rizky Hidayat,10 IPS 1,10,5500000,5,1,permanent,adequate
